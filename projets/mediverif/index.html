@@ -4,7 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mediverif</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
+      :root {
+        --medi-teal: #4099b0;
+        --medi-coral: #fd2459;
+      }
+
       html,
       body {
         margin: 0;
@@ -12,22 +23,484 @@
         background: #fff;
       }
 
+      .project-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 3.5rem auto 0;
+        padding: 0 1.5rem;
+        text-align: center;
+      }
+
       .project-logo {
         display: block;
-        width: min(360px, 42vw);
+        width: min(288px, 34vw);
         height: auto;
-        margin: 3.5rem auto 0;
+      }
+
+      .project-tagline {
+        margin: 1.25rem 0 0;
+        font-family: Montserrat, "Helvetica Neue", sans-serif;
+        font-weight: 500;
+        font-size: clamp(0.7rem, 1.6vw, 0.95rem);
+        letter-spacing: 0.28em;
+        text-indent: 0.28em;
+        text-transform: uppercase;
+        line-height: 1.5;
+      }
+
+      .project-tagline__teal {
+        color: var(--medi-teal);
+      }
+
+      .project-tagline__coral {
+        color: var(--medi-coral);
+      }
+
+      .section {
+        max-width: min(1480px, calc(100% - clamp(5.5rem, 14vw, 9rem) - 1.5rem));
+        margin: 4rem 0 0 clamp(5.5rem, 14vw, 9rem);
+        padding: 0 1.5rem 3rem;
+      }
+
+      .section__title {
+        margin: 0;
+        font-family: Montserrat, "Helvetica Neue", sans-serif;
+        font-weight: 700;
+        font-size: clamp(0.95rem, 2vw, 1.2rem);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #1a1a1a;
+        text-align: left;
+      }
+
+      .section__rule {
+        display: block;
+        width: min(710px, 80%);
+        height: 1px;
+        margin: 0.85rem 0 0;
+        border: 0;
+        background: #1a1a1a;
+        opacity: 0.3;
+      }
+
+      .section__rule--full {
+        width: 100%;
+        opacity: 0.2;
+        margin-top: 2.75rem;
+      }
+
+      .section__row {
+        display: grid;
+        grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+        gap: 2.25rem;
+        align-items: center;
+        margin: 2.75rem 0 0 clamp(1.5rem, 8vw, 4.5rem);
+      }
+
+      .section__media {
+        position: relative;
+        width: 100%;
+        max-width: 470px;
+        margin: 0;
+      }
+
+      .section__media-frame {
+        border-radius: 16px;
+        overflow: hidden;
+        transform: perspective(900px) rotateX(2deg);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.35) inset,
+          0 12px 28px rgba(0, 0, 0, 0.18);
+      }
+
+      .section__media img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .section__chip {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin: 0;
+        padding: 0.35rem 0.65rem 0.35rem 0.45rem;
+        border-radius: 8px;
+        background: rgba(20, 20, 20, 0.82);
+        color: #e3e3e3;
+        font-family: Montserrat, "Helvetica Neue", sans-serif;
+        font-weight: 500;
+        font-size: 0.72rem;
+        letter-spacing: 0.02em;
+        line-height: 1;
+      }
+
+      .section__chip svg {
+        display: block;
+        width: 14px;
+        height: 14px;
+        flex: none;
+      }
+
+      .section__copy {
+        margin: 0;
+        font-family: Montserrat, "Helvetica Neue", sans-serif;
+        font-weight: 400;
+        font-size: clamp(0.88rem, 1.35vw, 1rem);
+        line-height: 1.65;
+        color: #333;
+        text-align: justify;
+        hyphens: auto;
+      }
+
+      .section__copy p {
+        margin: 0;
+      }
+
+      .section__copy strong {
+        font-weight: 600;
+        color: #1a1a1a;
+      }
+
+      .section__copy p + p {
+        margin-top: 1rem;
+      }
+
+      @media (max-width: 800px) {
+        .section__row {
+          grid-template-columns: 1fr;
+          margin-left: 0;
+        }
+      }
+
+      /* Schéma : comment ça marche */
+      .steps {
+        margin: 2.5rem 0 0 clamp(1.5rem, 8vw, 4.5rem);
+        font-family: Montserrat, "Helvetica Neue", sans-serif;
+      }
+
+      .steps__kicker {
+        margin: 0 0 1.5rem;
+        font-weight: 500;
+        font-size: 0.78rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #1a1a1a;
+      }
+
+      .steps__list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1fr);
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .step {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 1.25rem 1.25rem 1.3rem;
+        border: 1px solid rgba(26, 26, 26, 0.08);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .step:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
+      }
+
+      .step__icon {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(253, 36, 89, 0.08);
+        color: var(--medi-coral);
+      }
+
+      .step__icon svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .step__title {
+        margin: 0 0 0.35rem;
+        font-weight: 700;
+        font-size: 0.98rem;
+        color: #1a1a1a;
+      }
+
+      .step__text {
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.55;
+        color: #555;
+      }
+
+      .steps__arrow {
+        display: block;
+        width: 64px;
+        height: 24px;
+        color: var(--medi-coral);
+      }
+
+      .steps__arrow path {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .steps__arrow .steps__arrow-line {
+        stroke-dasharray: 3 5;
+      }
+
+      @media (max-width: 960px) {
+        .steps {
+          margin-left: 0;
+        }
+
+        .steps__list {
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: center;
+          gap: 0.5rem;
+        }
+
+        .step {
+          width: 100%;
+        }
+
+        .steps__arrow {
+          transform: rotate(90deg);
+          margin: 0.75rem 0;
+        }
+      }
+
+      /* Ligne de parcours (future barre de progression) */
+      .journey {
+        --journey-ink: #fd2459;
+        --journey-track: #fd2459;
+        position: fixed;
+        top: 2.5rem;
+        bottom: 2.5rem;
+        left: clamp(1rem, 3vw, 2.5rem);
+        width: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .journey__dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        flex: none;
+        box-sizing: border-box;
+      }
+
+      .journey__dot--start {
+        margin-top: 0.5rem;
+        background: var(--journey-ink);
+      }
+
+      .journey__dot--end {
+        margin-bottom: 0.5rem;
+        background: #fff;
+        border: 2px solid var(--journey-ink);
+      }
+
+      .journey__path {
+        flex: 1 1 0;
+        min-height: 0;
+        width: 40px;
+        overflow: visible;
+      }
+
+      .journey__track {
+        fill: none;
+        stroke: var(--journey-track);
+        stroke-width: 2;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
       }
     </style>
   </head>
   <body>
-    <img
-      class="project-logo"
-      src="../../assets/projects/mediverif/logo.jpg"
-      alt="Mediverif"
-      width="705"
-      height="238"
-      decoding="async"
-    />
+    <div class="journey" aria-hidden="true">
+      <span class="journey__dot journey__dot--start"></span>
+      <svg class="journey__path" viewBox="0 0 40 1000" preserveAspectRatio="none">
+        <path
+          class="journey__track"
+          pathLength="1"
+          d="M20 0
+             C 20 80, 30 120, 30 200
+             S 10 320, 10 400
+             S 30 520, 30 600
+             S 10 720, 10 800
+             S 20 920, 20 1000"
+        />
+      </svg>
+      <span class="journey__dot journey__dot--end"></span>
+    </div>
+
+    <header class="project-header">
+      <img
+        class="project-logo"
+        src="../../assets/projects/mediverif/logo.jpg"
+        alt="Mediverif"
+        width="705"
+        height="238"
+        decoding="async"
+      />
+      <p class="project-tagline">
+        <span class="project-tagline__teal">Mon alternance </span>
+        <span class="project-tagline__coral">informatique - 2025-2027</span>
+      </p>
+    </header>
+
+    <section class="section" aria-labelledby="entreprise-title">
+      <h2 id="entreprise-title" class="section__title">
+        L'entreprise en quelques mots
+      </h2>
+      <hr class="section__rule" />
+      <div class="section__row">
+        <figure class="section__media">
+          <div class="section__media-frame">
+            <img
+              src="../../assets/projects/mediverif/building.png"
+              alt="Bâtiment Mediverif"
+              width="906"
+              height="486"
+              decoding="async"
+            />
+          </div>
+          <p class="section__chip">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              height="24"
+              width="24"
+              fill="#e3e3e3"
+              aria-hidden="true"
+            >
+              <path
+                d="M13.37,11.37Q13.94,10.8 13.94,10T13.37,8.63T12,8.06T10.63,8.63T10.06,10t0.57,1.37T12,11.94t1.37-0.57ZM12,21.75q-3.91-3.39-5.83-6.23q-1.92-2.84-1.92-5.28q0-3.65 2.34-5.81T12,2.26t5.41,2.17t2.34,5.81q0,2.43-1.92,5.28T12,21.75Z"
+              />
+            </svg>
+            Luxeuil-les-Bains, 70
+          </p>
+        </figure>
+        <div class="section__copy">
+          <p>
+            Mediverif est un acteur spécialisé dans
+            <strong>l'expertise et le contrôle médical</strong>.
+          </p>
+          <p>
+            L'entreprise accompagne les employeurs, les
+            collectivités et les assureurs
+            lorsqu'ils ont besoin d'un <strong>avis médical indépendant</strong>
+            sur la situation d'un salarié ou d'un assuré.
+          </p>
+          <p>
+            Elle s'appuie sur un réseau de
+            <strong>plus de 3&nbsp;000 médecins partenaires</strong> partout en
+            France. Mediverif organise chaque mission
+            de bout en bout&nbsp;: choix du médecin, prise de
+            rendez-vous, suivi du dossier et transmission des conclusions.
+          </p>
+        </div>
+      </div>
+      <hr class="section__rule section__rule--full" />
+
+      <div class="steps">
+        <p class="steps__kicker">Comment ça marche</p>
+        <ol class="steps__list">
+          <li class="step">
+            <span class="step__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="12" rx="2" />
+                <path d="M1.5 20h21" />
+                <path d="M7.5 8.5h5M7.5 11.5h9" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="step__title">La demande</h3>
+              <p class="step__text">
+                Le client mandate Mediverif en ligne, en quelques minutes,
+                depuis son espace.
+              </p>
+            </div>
+          </li>
+        <li aria-hidden="true">
+          <svg class="steps__arrow" viewBox="0 0 64 24">
+            <path class="steps__arrow-line" d="M4 12 C 13 2, 22 2, 29 12 C 35 21, 44 12, 54 12" />
+            <path d="M50 7 L 56 12 L 50 17" />
+          </svg>
+        </li>
+          <li class="step">
+            <span class="step__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M3 10h18M8 3v4M16 3v4" />
+                <path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="step__title">L'organisation</h3>
+              <p class="step__text">
+                Mediverif choisit un médecin proche, fixe le rendez-vous et
+                envoie les convocations.
+              </p>
+            </div>
+          </li>
+        <li aria-hidden="true">
+          <svg class="steps__arrow" viewBox="0 0 64 24">
+            <path class="steps__arrow-line" d="M4 12 C 13 2, 22 2, 29 12 C 35 21, 44 12, 54 12" />
+            <path d="M50 7 L 56 12 L 50 17" />
+          </svg>
+        </li>
+          <li class="step">
+            <span class="step__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                <path d="M14 3v5h5" />
+                <path d="M9 14.5l2 2 4-4" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="step__title">Le résultat</h3>
+              <p class="step__text">
+                Après la visite, les conclusions du médecin sont transmises au
+                client.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
   </body>
 </html>
+

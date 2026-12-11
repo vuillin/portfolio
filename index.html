@@ -11,6 +11,7 @@
         --surface: #f7f7f5;
         --cineflix-bg: #141414;
         --mediverif-bg: #fff;
+        --slashbar-bg: #fff;
         --itrack-bg: #fc3c44;
       }
 
@@ -92,18 +93,7 @@
       }
 
       .card--slashbar {
-        position: relative;
-        padding: 0;
-        background: transparent;
-      }
-
-      .card--slashbar .card__logo {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
+        background: var(--slashbar-bg);
       }
 
       .card__logo {
@@ -145,10 +135,10 @@
       <a class="card card--slashbar" href="projets/slashbar/" aria-label="Slashbar">
         <img
           class="card__logo"
-          src="assets/projects/slashbar/logo.jpg"
+          src="assets/projects/slashbar/logo.png"
           alt=""
-          width="1379"
-          height="752"
+          width="2172"
+          height="724"
           decoding="async"
         />
       </a>
