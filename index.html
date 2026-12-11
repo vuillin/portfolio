@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projets</title>
+    <style>
+      :root {
+        --ink: #1a1a1a;
+        --line: #e4e4e4;
+        --surface: #f7f7f5;
+        --cineflix-bg: #141414;
+        --mediverif-bg: #fff;
+        --itrack-bg: #fc3c44;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #fff;
+        font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+        color: var(--ink);
+      }
+
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+        width: min(1280px, 100%);
+        align-items: stretch;
+      }
+
+      .card {
+        min-width: 0;
+        width: 100%;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem 1.75rem;
+        background: var(--surface);
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        transform: perspective(800px) rotateX(2deg);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.12) inset,
+          0 10px 24px rgba(0, 0, 0, 0.18);
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .card:hover {
+        transform: perspective(800px) rotateX(0deg) translateY(-4px);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.16) inset,
+          0 16px 32px rgba(0, 0, 0, 0.24);
+      }
+
+      .card--cineflix {
+        background: var(--cineflix-bg);
+      }
+
+      .card--cineflix .card__logo {
+        width: 92%;
+      }
+
+      .card--mediverif {
+        background: var(--mediverif-bg);
+      }
+
+      .card--itrack {
+        background: var(--itrack-bg);
+      }
+
+      .card--itrack .card__logo {
+        mix-blend-mode: screen;
+      }
+
+      .card--slashbar {
+        position: relative;
+        padding: 0;
+        background: transparent;
+      }
+
+      .card--slashbar .card__logo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .card__logo {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+
+      @media (max-width: 700px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cards">
+      <a class="card card--cineflix" href="projets/cineflix/" aria-label="Cineflix">
+        <img
+          class="card__logo"
+          src="assets/projects/cineflix/logo.png"
+          alt=""
+          width="914"
+          height="273"
+          decoding="async"
+        />
+      </a>
+      <a class="card card--mediverif" href="projets/mediverif/" aria-label="Mediverif">
+        <img
+          class="card__logo"
+          src="assets/projects/mediverif/logo.jpg"
+          alt=""
+          width="705"
+          height="238"
+          decoding="async"
+        />
+      </a>
+      <a class="card card--slashbar" href="projets/slashbar/" aria-label="Slashbar">
+        <img
+          class="card__logo"
+          src="assets/projects/slashbar/logo.jpg"
+          alt=""
+          width="1379"
+          height="752"
+          decoding="async"
+        />
+      </a>
+      <a class="card card--itrack" href="projets/itrack/" aria-label="iTrack">
+        <img
+          class="card__logo"
+          src="assets/projects/itrack/logo.png"
+          alt=""
+          width="2172"
+          height="724"
+          decoding="async"
+        />
+      </a>
+    </div>
+  </body>
+</html>
